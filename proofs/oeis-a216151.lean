@@ -1,40 +1,73 @@
 import OMAStatements.S_oeis_a216151
+import Mathlib
 
-open OMA.S_oeis_a216151 in
-lemma OMA.key_a216151 : ∀ n : ℕ, 1 ≤ b (n + 1) ∧ b (n + 1) ≤ a (n + 1) ∧
-    (1 ≤ n → b (n + 1) < a (n + 1)) := by
+namespace OMA.S_oeis_a216151
+open Finset
+
+lemma a_succ (n : ℕ) :
+    a (n + 3) = (∏ i ∈ range (n + 2), a (i + 1)) * ∑ i ∈ range (n + 2), a (i + 1) := by
+  rw [a, Fin.prod_univ_eq_prod_range (fun i => a (i + 1)) (n + 2),
+    Fin.sum_univ_eq_sum_range (fun i => a (i + 1)) (n + 2)]
+
+lemma b_succ (n : ℕ) :
+    b (n + 2) = (∏ i ∈ range (n + 1), b (i + 1)) * ∑ i ∈ range (n + 1), b (i + 1) := by
+  rw [b, Fin.prod_univ_eq_prod_range (fun i => b (i + 1)) (n + 1),
+    Fin.sum_univ_eq_sum_range (fun i => b (i + 1)) (n + 1)]
+
+lemma b_pos : ∀ n : ℕ, 1 ≤ n → 0 < b n := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-    match n, ih with
-    | 0, _ => simp [b, a]
-    | 1, _ => simp [b, a]
-    | m + 2, ih =>
-      have ha : b (m + 2 + 1) = (∏ k : Fin (m + 2), b (k + 1)) * ∑ k : Fin (m + 2), b (k + 1) := by
-        rw [b]
-      have hb : a (m + 2 + 1) = (∏ k : Fin (m + 2), a (k + 1)) * ∑ k : Fin (m + 2), a (k + 1) := by
-        rw [a]
-      rw [ha, hb]
-      have h1 : ∀ k : Fin (m + 2), 1 ≤ b (k + 1) := fun k => (ih k k.isLt).1
-      have h2 : ∀ k : Fin (m + 2), b (k + 1) ≤ a (k + 1) := fun k => (ih k k.isLt).2.1
-      have hP : ∏ k : Fin (m + 2), b (k + 1) ≤ ∏ k : Fin (m + 2), a (k + 1) :=
-        Finset.prod_le_prod' (fun k _ => h2 k)
-      have hPa : 1 ≤ ∏ k : Fin (m + 2), b (k + 1) := Finset.one_le_prod' (fun k _ => h1 k)
-      have hSa : 1 ≤ ∑ k : Fin (m + 2), b (k + 1) := by
-        calc 1 ≤ b ((0 : Fin (m + 2)) + 1) := h1 0
-          _ ≤ _ := Finset.single_le_sum (f := fun k : Fin (m + 2) => b (k + 1))
-                (fun _ _ => Nat.zero_le _) (Finset.mem_univ _)
-      have hS : ∑ k : Fin (m + 2), b (k + 1) < ∑ k : Fin (m + 2), a (k + 1) := by
-        apply Finset.sum_lt_sum (fun k _ => h2 k)
-        refine ⟨⟨1, by omega⟩, Finset.mem_univ _, ?_⟩
-        exact (ih 1 (by omega)).2.2 le_rfl
-      refine ⟨Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega)), ?_, fun _ => ?_⟩
-      · exact Nat.mul_le_mul hP hS.le
-      · calc _ ≤ (∏ k : Fin (m + 2), a (k + 1)) * ∑ k : Fin (m + 2), b (k + 1) :=
-              Nat.mul_le_mul_right _ hP
-          _ < _ := Nat.mul_lt_mul_of_pos_left hS (by omega)
+    intro hn
+    rcases n with _ | _ | m
+    · omega
+    · simp [b]
+    · rw [b_succ]
+      apply Nat.mul_pos
+      · apply Finset.prod_pos
+        intro i hi
+        exact ih (i + 1) (by have := Finset.mem_range.1 hi; omega) (by omega)
+      · apply Finset.sum_pos
+        · intro i hi
+          exact ih (i + 1) (by have := Finset.mem_range.1 hi; omega) (by omega)
+        · exact ⟨0, by simp⟩
+
+lemma key : ∀ n : ℕ, ∀ m : ℕ, 1 ≤ m → m ≤ n → b m ≤ a m ∧ (2 ≤ m → b m < a m) := by
+  intro n
+  induction n with
+  | zero => intro m h1 h2; omega
+  | succ n ih =>
+    intro m h1 h2
+    by_cases hm : m ≤ n
+    · exact ih m h1 hm
+    · have hmn : m = n + 1 := by omega
+      subst hmn
+      rcases n with _ | _ | k
+      · simp [a, b]
+      · simp [a, b]
+      · rw [a_succ, b_succ]
+        have hle : ∀ i ∈ range (k + 2), b (i + 1) ≤ a (i + 1) := by
+          intro i hi
+          exact (ih (i + 1) (by omega) (by have := Finset.mem_range.1 hi; omega)).1
+        have hP : ∏ i ∈ range (k + 2), b (i + 1) ≤ ∏ i ∈ range (k + 2), a (i + 1) :=
+          Finset.prod_le_prod (fun i _ => Nat.zero_le _) hle
+        have hPpos : 0 < ∏ i ∈ range (k + 2), b (i + 1) :=
+          Finset.prod_pos (fun i hi => b_pos (i + 1) (by omega))
+        have hS : ∑ i ∈ range (k + 2), b (i + 1) < ∑ i ∈ range (k + 2), a (i + 1) := by
+          apply Finset.sum_lt_sum hle
+          refine ⟨1, by simp, ?_⟩
+          exact (ih 2 (by omega) (by omega)).2 (le_refl 2)
+        have hPa : 0 < ∏ i ∈ range (k + 2), a (i + 1) := lt_of_lt_of_le hPpos hP
+        refine ⟨?_, fun _ => ?_⟩
+        · exact Nat.mul_le_mul hP hS.le
+        · calc (∏ i ∈ range (k + 2), b (i + 1)) * ∑ i ∈ range (k + 2), b (i + 1)
+              ≤ (∏ i ∈ range (k + 2), a (i + 1)) * ∑ i ∈ range (k + 2), b (i + 1) :=
+                Nat.mul_le_mul_right _ hP
+            _ < (∏ i ∈ range (k + 2), a (i + 1)) * ∑ i ∈ range (k + 2), a (i + 1) :=
+                Nat.mul_lt_mul_of_pos_left hS hPa
+
+end OMA.S_oeis_a216151
 
 theorem OMA.solution : type_of% @OMA.S_oeis_a216151.main := by
   intro n hn
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  exact (OMA.key_a216151 m).2.2 (by omega)
+  exact (OMA.S_oeis_a216151.key n n (by omega) le_rfl).2 hn
