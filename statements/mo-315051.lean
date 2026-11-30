@@ -19,9 +19,7 @@ open MeasureTheory Set
 def jordan : Set (Set ℝ) :=
   {s | Bornology.IsBounded s ∧ volume (frontier s) = 0}
 
-theorem main (K : ℕ → Set ℝ)
-    (hc : ∀ i, IsClosed (K i)) (hn : ∀ i, volume (K i) = 0)
-    (s : Set ℝ) (hs : s ⊆ ⋃ i, K i) :
+theorem main : ∀ (K : ℕ → Set ℝ) (hc : ∀ i, IsClosed (K i)) (hn : ∀ i, volume (K i) = 0) (s : Set ℝ) (hs : s ⊆ ⋃ i, K i),
     @MeasurableSet ℝ (MeasurableSpace.generateFrom jordan) s := by
   sorry
 
