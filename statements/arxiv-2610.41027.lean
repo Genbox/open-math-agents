@@ -13,7 +13,7 @@ The remaining strict inequalities are unnecessary for the conclusion.
 -/
 namespace OMA.S_arxiv_2610_41027
 
-theorem main (n t r : ℕ) (hres : 4*t ∣ n+r) (hdiv : r ∣ 4*t+1) :
+theorem main : ∀ (n t r : ℕ) (hres : 4*t ∣ n+r) (hdiv : r ∣ 4*t+1),
     Nat.gcd n (4*t) = 1 := by
   sorry
 end OMA.S_arxiv_2610_41027
