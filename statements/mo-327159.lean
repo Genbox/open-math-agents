@@ -13,7 +13,7 @@ intersection; no projective isomorphism is asserted.
 -/
 namespace OMA.S_mo_327159
 
-theorem main (x₁ x₂ y₁ y₂ z₁ z₂ : ℝ) :
+theorem main : ∀ (x₁ x₂ y₁ y₂ z₁ z₂ : ℝ),
     (Complex.mk x₁ x₂) * (Complex.mk y₁ y₂) = (Complex.mk z₁ z₂)^2 ↔
     x₁*y₁ - x₂*y₂ - z₁^2 + z₂^2 = 0 ∧
     x₂*y₁ + x₁*y₂ - 2*z₁*z₂ = 0 := by
