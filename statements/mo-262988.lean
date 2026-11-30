@@ -15,7 +15,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_262988
 
-theorem main (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
+theorem main : ∀ (a b : ℝ) (ha : 0 < a) (hb : 0 < b),
     |Real.log (Real.sqrt (a*b)) - Real.log a| =
       |Real.log b - Real.log (Real.sqrt (a*b))| := by sorry
 
