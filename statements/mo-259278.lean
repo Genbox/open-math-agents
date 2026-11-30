@@ -20,7 +20,7 @@ noncomputable def tower (q : ℝ) : ℕ → ℝ
   | 0 => 1
   | n+1 => (Real.exp (q/Real.exp q)) ^ tower q n
 
-theorem main (q : ℝ) (h₀ : 0 < q) (h₁ : q < 1) :
+theorem main : ∀ (q : ℝ) (h₀ : 0 < q) (h₁ : q < 1),
     StrictMono (tower q) ∧
     (∀ n : ℕ, 0 ≤ Real.exp q-tower q n ∧
       Real.exp q-tower q n ≤ q^n*(Real.exp q-1)) ∧
