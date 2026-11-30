@@ -20,7 +20,7 @@ def scale (k : ℚ) (p : ℚ × ℚ × ℚ) : ℚ × ℚ × ℚ :=
 def triples (n : ℚ) : Set (ℚ × ℚ × ℚ) :=
   {p | triple n p.1 p.2.1 p.2.2}
 
-theorem main (n k : ℕ) (hk : 0 < k) :
+theorem main : ∀ (n k : ℕ) (hk : 0 < k),
     Set.BijOn (scale k) (triples n) (triples ((k:ℚ)^2 * n)) ∧
     ∀ p ∈ triples n, (scale k p).2.2 / (scale k p).2.1 = p.2.2 / p.2.1 := by sorry
 
