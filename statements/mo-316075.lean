@@ -21,13 +21,7 @@ open MeasureTheory Filter Topology
 noncomputable def mean {X : Type*} [MeasurableSpace X] (μ : Measure X)
     (f : X → ℝ) (S : Set X) : ℝ := (∫ x in S, f x ∂μ)/(μ S).toReal
 
-theorem main {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : X → ℝ)
-    (R B : ℕ → Set X) (C : ℝ) (hC : 0 < C)
-    (hf : ∀ x, 0 ≤ f x) (hfi : ∀ n, IntegrableOn f (B n) μ)
-    (hsub : ∀ n, R n ⊆ B n)
-    (hr : ∀ n, 0 < (μ (R n)).toReal) (hb : ∀ n, 0 < (μ (B n)).toReal)
-    (hvol : ∀ n, (μ (B n)).toReal ≤ C*(μ (R n)).toReal)
-    (hlim : Tendsto (fun n => mean μ f (B n)) atTop (𝓝 0)) :
+theorem main : ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X) (f : X → ℝ) (R B : ℕ → Set X) (C : ℝ) (hC : 0 < C) (hf : ∀ x, 0 ≤ f x) (hfi : ∀ n, IntegrableOn f (B n) μ) (hsub : ∀ n, R n ⊆ B n) (hr : ∀ n, 0 < (μ (R n)).toReal) (hb : ∀ n, 0 < (μ (B n)).toReal) (hvol : ∀ n, (μ (B n)).toReal ≤ C*(μ (R n)).toReal) (hlim : Tendsto (fun n => mean μ f (B n)) atTop (𝓝 0)),
     Tendsto (fun n => mean μ f (R n)) atTop (𝓝 0) := by
   sorry
 
