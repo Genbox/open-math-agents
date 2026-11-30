@@ -16,9 +16,7 @@ namespace OMA.S_mo_83004
 
 open Filter Topology
 
-theorem main (x y : ℝ) (a b e : ℕ → ℚ)
-    (ha : ∀ n, |x-(a n:ℝ)| ≤ e n) (hb : ∀ n, |y-(b n:ℝ)| ≤ e n)
-    (hlim : Tendsto (fun n => (e n:ℝ)) atTop (𝓝 0)) :
+theorem main : ∀ (x y : ℝ) (a b e : ℕ → ℚ) (ha : ∀ n, |x-(a n:ℝ)| ≤ e n) (hb : ∀ n, |y-(b n:ℝ)| ≤ e n) (hlim : Tendsto (fun n => (e n:ℝ)) atTop (𝓝 0)),
     x ≠ y ↔ ∀ᶠ n in atTop, 2*e n < |a n-b n| := by
   sorry
 
