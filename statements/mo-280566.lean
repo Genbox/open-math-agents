@@ -7,7 +7,7 @@ namespace OMA.S_mo_280566
     states the modular bound, not the cohomology isomorphism itself.
     Source: https://mathoverflow.net/questions/280566
     Formalization: AI-generated with Codex, submitted by @Genbox. -/
-theorem main (a ν : ℕ) (hν : 1 ≤ ν) (h : Nat.Coprime a (2^ν)) :
+theorem main : ∀ (a ν : ℕ) (hν : 1 ≤ ν) (h : Nat.Coprime a (2^ν)),
     a ^ (2 ^ (ν - 1)) ≡ 1 [MOD 2 ^ ν] := by
   sorry
 
