@@ -15,9 +15,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_419667
 
-theorem main (u v : ℝ)
-    (h1 : v + u^2 / (1 * Real.sqrt 1) + 1 = 0)
-    (h4 : v + u^2 / (4 * Real.sqrt 4) + 1 = 0) :
+theorem main : ∀ (u v : ℝ) (h1 : v + u^2 / (1 * Real.sqrt 1) + 1 = 0) (h4 : v + u^2 / (4 * Real.sqrt 4) + 1 = 0),
     u = 0 ∧ v = -1 := by sorry
 
 end OMA.S_mo_419667
