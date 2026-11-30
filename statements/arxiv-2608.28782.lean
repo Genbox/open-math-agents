@@ -13,7 +13,7 @@ The shifted index avoids negative indexing at zero.
 -/
 namespace OMA.S_arxiv_2608_28782
 
-theorem main (F : ℕ → ℝ) (h : ∀ n, F (n+2) = F (n+1) + F n) (n : ℕ) :
+theorem main : ∀ (F : ℕ → ℝ) (h : ∀ n, F (n+2) = F (n+1) + F n) (n : ℕ),
     F (n+1) = (Nat.fib n : ℝ)*F 0 + (Nat.fib (n+1) : ℝ)*F 1 := by
   sorry
 end OMA.S_arxiv_2608_28782
