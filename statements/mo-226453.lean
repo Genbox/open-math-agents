@@ -13,6 +13,6 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_226453
 
-theorem main (t : ℝ) : Summable (fun n : ℕ => |t^n|^2) ↔ |t| < 1 := by sorry
+theorem main : ∀ (t : ℝ), Summable (fun n : ℕ => |t^n|^2) ↔ |t| < 1 := by sorry
 
 end OMA.S_mo_226453
