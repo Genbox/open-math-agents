@@ -12,10 +12,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_arxiv_2610_40698
 
-theorem main (x : ℝ) (a b : ℕ → ℤ) (ε : ℕ → ℝ)
-    (ha : ∀ m, a m ≠ 0)
-    (h : ∀ m, 0 < |(a m : ℝ)*x - b m| ∧ |(a m : ℝ)*x - b m| ≤ ε m)
-    (hε : Filter.Tendsto ε Filter.atTop (nhds 0)) :
+theorem main : ∀ (x : ℝ) (a b : ℕ → ℤ) (ε : ℕ → ℝ) (ha : ∀ m, a m ≠ 0) (h : ∀ m, 0 < |(a m : ℝ)*x - b m| ∧ |(a m : ℝ)*x - b m| ≤ ε m) (hε : Filter.Tendsto ε Filter.atTop (nhds 0)),
     ∀ q : ℚ, x ≠ q := by sorry
 
 end OMA.S_arxiv_2610_40698
