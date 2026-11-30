@@ -10,9 +10,7 @@ if f is eventually at most C x^c and x tends to infinity, then eventually
 f ≤ x^(c+1). Thus f cannot exceed x^(c+1) infinitely often, while c+1>c.
 This applies to x=log p along any unbounded sequence of primes and does not
 assert an actual least-nonresidue bound. -/
-theorem main (x f : ℕ → ℝ) (c C : ℝ)
-    (hx : Tendsto x atTop atTop)
-    (hb : ∀ᶠ n in atTop, f n ≤ C * (x n)^c) :
+theorem main : ∀ (x f : ℕ → ℝ) (c C : ℝ) (hx : Tendsto x atTop atTop) (hb : ∀ᶠ n in atTop, f n ≤ C * (x n)^c),
     ∀ᶠ n in atTop, f n ≤ (x n)^(c+1) := by
   sorry
 
