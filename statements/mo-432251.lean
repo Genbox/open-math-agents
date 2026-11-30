@@ -17,7 +17,7 @@ namespace OMA.S_mo_432251
 
 noncomputable def dilog (x : ℂ) : ℂ := ∑' n : ℕ, x^(n+1) / ((n+1 : ℕ) : ℂ)^2
 
-theorem main (f : ℂ → ℂ) (z : ℂ) (hinv : dilog (f z) = z) :
+theorem main : ∀ (f : ℂ → ℂ) (z : ℂ) (hinv : dilog (f z) = z),
     f z = 0 → z = 0 := by sorry
 
 end OMA.S_mo_432251
