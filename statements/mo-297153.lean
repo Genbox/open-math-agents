@@ -13,7 +13,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_297153
 
-theorem main (β : ℂ) (n : ℕ) :
+theorem main : ∀ (β : ℂ) (n : ℕ),
     (∑ i ∈ Finset.range (n+1), β^(2^i)) =
       β + ∑ i ∈ Finset.range n, (β^2)^(2^i) := by sorry
 
