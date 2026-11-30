@@ -17,7 +17,7 @@ noncomputable def objective (h : ℝ → ℝ) (l : ℝ) (z : ℂ) : ℝ :=
   h ((‖z^2 + Complex.I * l * z‖ + ‖z^2 + Complex.I * l * z - 4‖) / 4) -
   h ((‖z^2 - Complex.I * l * z‖ + ‖z^2 - Complex.I * l * z - 4‖) / 4)
 
-theorem main (h : ℝ → ℝ) (l : ℝ) :
+theorem main : ∀ (h : ℝ → ℝ) (l : ℝ),
     Set.range (objective h (-l)) = Set.range (objective h l) := by
   sorry
 end OMA.S_mo_407264
