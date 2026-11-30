@@ -14,8 +14,7 @@ is the sole preimage of its totient must be divisible by four.
 
 namespace OMA.S_mse_1971626
 
-theorem main (n : ℕ) (hn : 0 < n)
-    (hu : ∀ m : ℕ, m.totient = n.totient → m=n) : 4 ∣ n := by
+theorem main : ∀ (n : ℕ) (hn : 0 < n) (hu : ∀ m : ℕ, m.totient = n.totient → m=n), 4 ∣ n := by
   sorry
 
 end OMA.S_mse_1971626
