@@ -14,10 +14,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_264797
 
-theorem main (η x : ℝ) (F g : ℝ → ℝ) (hη : 0 ≤ η)
-    (hlo : 0 ≤ ∫ y in (0:ℝ)..x, F (x-y) * g y)
-    (hhi : (∫ y in (0:ℝ)..x, F (x-y) * g y) ≤ 1)
-    (heq : F x = Real.exp (-η * (1 - ∫ y in (0:ℝ)..x, F (x-y) * g y))) :
+theorem main : ∀ (η x : ℝ) (F g : ℝ → ℝ) (hη : 0 ≤ η) (hlo : 0 ≤ ∫ y in (0:ℝ)..x, F (x-y) * g y) (hhi : (∫ y in (0:ℝ)..x, F (x-y) * g y) ≤ 1) (heq : F x = Real.exp (-η * (1 - ∫ y in (0:ℝ)..x, F (x-y) * g y))),
     Real.exp (-η) ≤ F x ∧ F x ≤ 1 := by sorry
 
 end OMA.S_mo_264797
