@@ -19,7 +19,7 @@ abbrev Point := ℝ × ℝ
 def line (a d : Point) : Set Point :=
   {x | ∃ t : ℝ, x = (a.1 + t*d.1, a.2 + t*d.2)}
 
-theorem main (a d p : Point) (hd : d ≠ 0) (hp : p ∉ line a d) :
+theorem main : ∀ (a d p : Point) (hd : d ≠ 0) (hp : p ∉ line a d),
     ∃! L : Set Point, (∃ e : Point, e ≠ 0 ∧ L = line p e) ∧ Disjoint L (line a d) := by
   sorry
 
