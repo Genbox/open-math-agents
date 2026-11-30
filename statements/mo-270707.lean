@@ -16,7 +16,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_270707
 
-theorem main (n : ℕ) (hn : 0 < n) :
+theorem main : ∀ (n : ℕ) (hn : 0 < n),
     ((Finset.univ : Finset (Fin 2)).filter
       (fun w => (∑ _i : Fin n, w.val) = n)).card = 1 := by sorry
 
