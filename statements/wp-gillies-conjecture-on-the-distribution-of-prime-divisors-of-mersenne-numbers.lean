@@ -14,8 +14,7 @@ no such divisor is below 2p+1.
 
 namespace OMA.S_wp_gillies_conjecture_on_the_distribution_of_prime_divisors_of_mersenne_numbers
 
-theorem main (p q : ℕ) (hp : p.Prime) (hpo : p ≠ 2) (hq : q.Prime)
-    (hd : q ∣ mersenne p) : 2*p ∣ q-1 ∧ 2*p+1 ≤ q := by
+theorem main : ∀ (p q : ℕ) (hp : p.Prime) (hpo : p ≠ 2) (hq : q.Prime) (hd : q ∣ mersenne p), 2*p ∣ q-1 ∧ 2*p+1 ≤ q := by
   sorry
 
 end OMA.S_wp_gillies_conjecture_on_the_distribution_of_prime_divisors_of_mersenne_numbers
