@@ -45,7 +45,7 @@ def schur3 (x y z : ℤ) : ℤ :=
 def schur21 (x y z : ℤ) : ℤ :=
   x^2*y+x^2*z+y^2*x+y^2*z+z^2*x+z^2*y+2*x*y*z
 
-theorem main (x y z : ℤ) :
+theorem main : ∀ (x y z : ℤ),
     expand row x y z = 3*schur3 x y z+schur21 x y z+x*y*z ∧
     expand hook x y z = 5*schur3 x y z+3*schur21 x y z+x*y*z ∧
     expand column x y z = 3*schur3 x y z+schur21 x y z+x*y*z := by
