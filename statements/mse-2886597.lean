@@ -14,8 +14,7 @@ equals the quotient and inherits any square identity for it.
 
 namespace OMA.S_mse_2886597
 
-theorem main (n u s t : ℚ) (hu : u ≠ 0) (hs : s-u ≠ 0)
-    (h : s*t = 2*u*n^2) :
+theorem main : ∀ (n u s t : ℚ) (hu : u ≠ 0) (hs : s-u ≠ 0) (h : s*t = 2*u*n^2),
     t/u = (2*n^2-t)/(s-u) ∧
     (s = u+1 → ∀ a : ℚ, t/u = a^2 → 2*n^2-t = a^2) := by
   sorry
