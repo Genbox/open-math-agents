@@ -15,9 +15,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_244525
 
-theorem main (n : ℕ) (a : Fin n → ℝ) (cap : ℝ) (s : Finset (Fin n))
-    (ha : ∀ i, 0 ≤ a i) (hc : ∀ i, a i ≤ cap)
-    (hsum : ∑ i, a i = 1) :
+theorem main : ∀ (n : ℕ) (a : Fin n → ℝ) (cap : ℝ) (s : Finset (Fin n)) (ha : ∀ i, 0 ≤ a i) (hc : ∀ i, a i ≤ cap) (hsum : ∑ i, a i = 1),
     (∑ i ∈ s, a i) ≤ cap * s.card ∧
     1 - cap * (n - s.card) ≤ ∑ i ∈ s, a i := by sorry
 
