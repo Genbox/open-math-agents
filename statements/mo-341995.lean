@@ -14,7 +14,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_341995
 
-theorem main (x y t : ℂ) (m : ℕ) :
+theorem main : ∀ (x y t : ℂ) (m : ℕ),
     (1-x*y*t) * (∑ k ∈ Finset.range (m+1), x^k*y^k*t^k) =
       1-(x*y*t)^(m+1) := by sorry
 
