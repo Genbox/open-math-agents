@@ -14,7 +14,7 @@ matrix case of the paper and works in any associative ring.
 -/
 namespace OMA.S_arxiv_2608_29968
 
-theorem main {R : Type*} [Ring R] (a k : R) :
+theorem main : ∀ {R : Type*} [Ring R] (a k : R),
     let n := k^2-a^2
     let b := 2*a+2*k
     let c := 5*a+4*k
