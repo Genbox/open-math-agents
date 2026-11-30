@@ -14,9 +14,6 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_403543
 
-theorem main (a b c d A B M : ℤ)
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : |a| ≤ A) (hc : |c| ≤ A)
-    (hb : |b| ≤ B) (hd : |d| ≤ B) (hsize : 2*A*B < M)
-    (hcong : M ∣ a*d - c*b) : a*d = c*b := by sorry
+theorem main : ∀ (a b c d A B M : ℤ) (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : |a| ≤ A) (hc : |c| ≤ A) (hb : |b| ≤ B) (hd : |d| ≤ B) (hsize : 2*A*B < M) (hcong : M ∣ a*d - c*b), a*d = c*b := by sorry
 
 end OMA.S_mo_403543
