@@ -16,7 +16,7 @@ namespace OMA.S_mse_2494916
 
 abbrev P := Equiv.Perm (Fin 5)
 
-theorem main (g : P) (hg : Equiv.Perm.sign g = 1) :
+theorem main : ∀ (g : P) (hg : Equiv.Perm.sign g = 1),
     ∃ a b : P, Equiv.Perm.sign a = 1 ∧ Equiv.Perm.sign b = 1 ∧
       a*b*a⁻¹*b⁻¹ = g := by
   sorry
