@@ -8,7 +8,7 @@ number of points in G/K divides the number of points in G/H (and is no
 larger). Thus this is a necessary condition for realizing finite discrete
 manifolds as such simultaneous homogeneous spaces. It is not a general
 classification for positive-dimensional Lie groups. -/
-theorem main (G : Type) [Group G] (H K : Subgroup G) [H.FiniteIndex] (h : H ≤ K) :
+theorem main : ∀ (G : Type) [Group G] (H K : Subgroup G) [H.FiniteIndex] (h : H ≤ K),
     K.index ∣ H.index ∧ K.index ≤ H.index := by
   sorry
 
