@@ -14,7 +14,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_303633
 
-theorem main {G : Type*} [Group G] [Fintype G] (f : G → ℚ) (g : G) :
+theorem main : ∀ {G : Type*} [Group G] [Fintype G] (f : G → ℚ) (g : G),
     (∑ h : G, (f h - f (g * h) + f g)) / Fintype.card G = f g := by sorry
 
 end OMA.S_mo_303633
