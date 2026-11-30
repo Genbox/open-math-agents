@@ -8,7 +8,7 @@ the centralizer of g. The displayed formula counts them exactly from the
 cycle lengths of g, including fixed points via n minus the sum of the
 nontrivial cycle lengths. It applies to every permutation, not only the
 large-order examples in the question. -/
-theorem main (n : ℕ) (g : Equiv.Perm (Fin n)) :
+theorem main : ∀ (n : ℕ) (g : Equiv.Perm (Fin n)),
     Nat.card (Subgroup.centralizer ({g} : Set (Equiv.Perm (Fin n)))) =
       Nat.factorial (n - g.cycleType.sum) * g.cycleType.prod *
         (∏ k ∈ g.cycleType.toFinset, Nat.factorial (g.cycleType.count k)) := by
