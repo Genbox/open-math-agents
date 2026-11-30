@@ -14,9 +14,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_274992
 
-theorem main (a b f g : ℝ → ℝ)
-    (hf : ∀ q, f q = a q * ∫ p in Set.Ioi (0:ℝ), b p * f p)
-    (hg : ∀ q, g q = a q * ∫ p in Set.Ioi (0:ℝ), b p * g p) :
+theorem main : ∀ (a b f g : ℝ → ℝ) (hf : ∀ q, f q = a q * ∫ p in Set.Ioi (0:ℝ), b p * f p) (hg : ∀ q, g q = a q * ∫ p in Set.Ioi (0:ℝ), b p * g p),
     (∀ x y, f x * g y = f y * g x) ∧
     ((∃ z, g z ≠ 0) → ∃ c : ℝ, ∀ x, f x = c * g x) := by sorry
 
