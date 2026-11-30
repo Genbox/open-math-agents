@@ -14,7 +14,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_392789
 
-theorem main (x : ℝ) (hx : 0 < x) (hx1 : x < 1) :
+theorem main : ∀ (x : ℝ) (hx : 0 < x) (hx1 : x < 1),
     HasDerivAt (fun t : ℝ => (1-t)*Real.log (1-t) + t*Real.log t)
       (Real.log x - Real.log (1-x)) x := by sorry
 
