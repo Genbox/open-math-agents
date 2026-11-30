@@ -13,7 +13,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_151489
 
-theorem main (x : ℝ) (hx : 0 ≤ x) (hx1 : x < 1) :
+theorem main : ∀ (x : ℝ) (hx : 0 ≤ x) (hx1 : x < 1),
     Summable (fun n : ℕ => if Nat.Prime n then x^n else 0) ∧
     (∑' n : ℕ, if Nat.Prime n then x^n else 0) ≤ (1-x)⁻¹ := by sorry
 
