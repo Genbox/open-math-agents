@@ -13,8 +13,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_37968
 
-theorem main {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (x y z : E) :
+theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (x y z : E),
     dist ((1/2:ℝ) • (x+y)) ((1/2:ℝ) • (x+z)) = dist y z / 2 := by sorry
 
 end OMA.S_mo_37968
