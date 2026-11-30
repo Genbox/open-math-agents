@@ -25,7 +25,7 @@ def location {n : ℕ} (p : Plan n) (start : Bool) : ℕ → Bool
   | 0 => start
   | t+1 => xor (location p start t) (flipAt p t)
 
-theorem main (n : ℕ) :
+theorem main : ∀ (n : ℕ),
     (∀ p q : Plan n, (∀ t ≤ n, location p false t ≠ location q true t) ↔ p = q) ∧
     (∀ p : Plan n → ℝ, (∑ s, p s) = 1 →
       1 / (2 : ℝ)^n ≤ ∑ s, (p s)^2) ∧
