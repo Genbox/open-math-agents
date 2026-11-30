@@ -10,9 +10,7 @@ inequality bounds the upper tail by E[Z]/m. This applies to a random
 polynomial whenever Z is its real-zero count and the expectation is known;
 it gives a general polynomial tail bound, not the conjectured exponential
 one. -/
-theorem main {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
-    [IsProbabilityMeasure μ] (Z : Ω → ℕ)
-    (hZ : Integrable (fun ω => (Z ω : ℝ)) μ) (m : ℝ) (hm : 0 < m) :
+theorem main : ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (Z : Ω → ℕ) (hZ : Integrable (fun ω => (Z ω : ℝ)) μ) (m : ℝ) (hm : 0 < m),
     μ.real {ω | m ≤ (Z ω : ℝ)} ≤ (∫ ω, (Z ω : ℝ) ∂μ) / m := by
   sorry
 
