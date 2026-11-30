@@ -14,7 +14,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_396775
 
-theorem main (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
+theorem main : ∀ (x y : ℝ) (hx : 0 < x) (hy : 0 < y),
     min x y / max x y = Real.exp (-|Real.log x - Real.log y|) := by sorry
 
 end OMA.S_mo_396775
