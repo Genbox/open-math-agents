@@ -19,7 +19,7 @@ def coupling (p a b c d : ℝ) : Prop :=
   0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ 0 ≤ d ∧
     a+b = 1/2 ∧ c+d = 1/2 ∧ a+c = p ∧ b+d = 1-p
 
-theorem main (p D : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) (hD : 0 ≤ D) :
+theorem main : ∀ (p D : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) (hD : 0 ≤ D),
     (∀ a b c d, coupling p a b c d → D * |p - 1/2| ≤ D * (b+c)) ∧
     ∃ a b c d, coupling p a b c d ∧ D * (b+c) = D * |p - 1/2| := by sorry
 
