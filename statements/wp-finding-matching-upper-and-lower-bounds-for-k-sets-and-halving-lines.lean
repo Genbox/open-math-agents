@@ -24,7 +24,7 @@ def below (n i j : ℕ) : Finset ℕ :=
 def above (n i j : ℕ) : Finset ℕ :=
   (Finset.range (2*n)).filter fun k => 0 < orient i j k
 
-theorem main (n i j : ℕ) (hij : i < j) (hj : j < 2*n) :
+theorem main : ∀ (n i j : ℕ) (hij : i < j) (hj : j < 2*n),
     (below n i j).card = j-i-1 ∧
     (above n i j).card = i+(2*n-(j+1)) ∧
     ((below n i j).card = (above n i j).card ↔ j = i+n) := by
