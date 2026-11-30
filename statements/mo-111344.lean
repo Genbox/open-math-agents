@@ -13,7 +13,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_111344
 
-theorem main {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+theorem main : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ),
     Matrix.det (A.transpose * A) = (Matrix.det A)^2 ∧
     (Matrix.det (A.transpose * A) ≠ 0 ↔ Matrix.det A ≠ 0) := by sorry
 
