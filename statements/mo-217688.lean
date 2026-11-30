@@ -14,7 +14,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_217688
 
-theorem main (z σ : ℝ) (hz : 0 < z) (hσ : 0 < σ) :
+theorem main : ∀ (z σ : ℝ) (hz : 0 < z) (hσ : 0 < σ),
     StrictMono (fun x : ℝ => 1 / (1 + Real.exp (- (z*x) / σ))) ∧
     ∀ x : ℝ, ∃ y : ℝ,
       1 / (1 + Real.exp (- (z*x) / σ)) < 1 / (1 + Real.exp (- (z*y) / σ)) := by sorry
