@@ -16,7 +16,7 @@ def excluded (k : ℤ) : Prop :=
   ∃ a b : ℤ, 0 < a ∧ 0 < b ∧
     (k = 6*a*b+a+b ∨ k = 6*a*b-a-b ∨ k = 6*a*b+a-b ∨ k = 6*a*b-a+b)
 
-theorem main (k : ℤ) (hk : 0 < k) :
+theorem main : ∀ (k : ℤ) (hk : 0 < k),
     (Prime (6*k-1) ∧ Prime (6*k+1)) ↔ ¬ excluded k := by
   sorry
 
