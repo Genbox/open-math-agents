@@ -13,8 +13,7 @@ The cyclicity and positive-exponent hypotheses are unnecessary.
 -/
 namespace OMA.S_arxiv_2608_01327
 
-theorem main {G : Type*} [Group G] [Fintype G] (g : G) (t : ℕ)
-    (h : orderOf (g^t) = Fintype.card G) :
+theorem main : ∀ {G : Type*} [Group G] [Fintype G] (g : G) (t : ℕ) (h : orderOf (g^t) = Fintype.card G),
     orderOf g = Fintype.card G ∧ Nat.Coprime (Fintype.card G) t := by
   sorry
 end OMA.S_arxiv_2608_01327
