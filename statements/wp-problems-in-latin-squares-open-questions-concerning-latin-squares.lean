@@ -16,7 +16,7 @@ namespace OMA.S_wp_problems_in_latin_squares_open_questions_concerning_latin_squ
 def HasTransversal (n : ℕ) : Prop :=
   ∃ col sym : Equiv.Perm (ZMod n), ∀ i, sym i = i + col i
 
-theorem main (k : ℕ) :
+theorem main : ∀ (k : ℕ),
     HasTransversal (2*k+1) ∧ (0 < k → ¬ HasTransversal (2*k)) := by
   sorry
 
