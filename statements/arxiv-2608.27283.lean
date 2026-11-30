@@ -13,7 +13,7 @@ therefore in particular for the integer matrices in the paper.
 -/
 namespace OMA.S_arxiv_2608_27283
 
-theorem main {R : Type*} [CommRing R] (W : Matrix (Fin 2) (Fin 2) R) :
+theorem main : ∀ {R : Type*} [CommRing R] (W : Matrix (Fin 2) (Fin 2) R),
     W * W + (Matrix.det W) • (1 : Matrix (Fin 2) (Fin 2) R) =
       (Matrix.trace W) • W ∧
     Matrix.trace (W * W) = (Matrix.trace W)^2 - 2 * Matrix.det W := by
