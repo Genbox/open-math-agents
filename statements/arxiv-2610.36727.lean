@@ -11,7 +11,7 @@ Every element of a finite field of order Q satisfies a^Q = a.
 -/
 namespace OMA.S_arxiv_2610_36727
 
-theorem main (K : Type*) [Field K] [Fintype K] (a : K) :
+theorem main : ∀ (K : Type*) [Field K] [Fintype K] (a : K),
     a ^ Fintype.card K = a := by
   sorry
 end OMA.S_arxiv_2610_36727
