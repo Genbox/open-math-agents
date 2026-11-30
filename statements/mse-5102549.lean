@@ -23,9 +23,7 @@ noncomputable def quarterTurn (p : Point) : Point := (-p.2,p.1)
 
 noncomputable def sqDist (p q : Point) : ℝ := (p.1-q.1)^2+(p.2-q.2)^2
 
-theorem main (rho : ℝ → ℝ) (hcont : Continuous rho)
-    (hperiod : ∀ t, rho (t+Real.pi) = rho t) (r : ℝ) (hr : 0 < r)
-    (hmin : ∀ t, r ≤ rho t) :
+theorem main : ∀ (rho : ℝ → ℝ) (hcont : Continuous rho) (hperiod : ∀ t, rho (t+Real.pi) = rho t) (r : ℝ) (hr : 0 < r) (hmin : ∀ t, r ≤ rho t),
     ∃ t : ℝ, point rho (t+Real.pi/2) = quarterTurn (point rho t) ∧
       point rho (t+Real.pi) = quarterTurn (point rho (t+Real.pi/2)) ∧
       point rho (t+3*Real.pi/2) = quarterTurn (point rho (t+Real.pi)) ∧
