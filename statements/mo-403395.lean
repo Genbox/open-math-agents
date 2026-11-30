@@ -15,8 +15,7 @@ namespace OMA.S_mo_403395
 open MeasureTheory intervalIntegral
 noncomputable def f (x : ℝ) : ℝ := Real.log (1 - Real.sin x) / Real.sin x
 
-theorem main (h₁ : IntervalIntegrable f volume 0 (Real.pi / 2))
-    (h₂ : IntervalIntegrable f volume (Real.pi / 2) Real.pi) :
+theorem main : ∀ (h₁ : IntervalIntegrable f volume 0 (Real.pi / 2)) (h₂ : IntervalIntegrable f volume (Real.pi / 2) Real.pi),
     (∫ x in (0:ℝ)..Real.pi, f x) = 2 * ∫ x in (0:ℝ)..(Real.pi / 2), f x := by
   sorry
 end OMA.S_mo_403395
