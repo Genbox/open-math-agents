@@ -22,7 +22,7 @@ def pair : ℕ → ℤ × ℤ
   | 0 => (1,1)
   | n+1 => ((pair n).1+2*(pair n).2,(pair n).1+(pair n).2)
 
-theorem main (n : ℕ) :
+theorem main : ∀ (n : ℕ),
     let p := (pair n).1
     let q := (pair n).2
     0 < p ∧ 0 < q ∧ convergent n = (p : ℝ)/(q : ℝ) ∧
