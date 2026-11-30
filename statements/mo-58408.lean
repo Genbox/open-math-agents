@@ -13,8 +13,7 @@ Formalization: AI-generated with Codex, submitted by @Genbox.
 
 namespace OMA.S_mo_58408
 
-theorem main (parts : List ℕ)
-    (h : ∀ p ∈ parts, Nat.Prime p ∧ p % 2 = 1) :
+theorem main : ∀ (parts : List ℕ) (h : ∀ p ∈ parts, Nat.Prime p ∧ p % 2 = 1),
     3*parts.length ≤ parts.sum ∧ parts.sum % 2 = parts.length % 2 := by sorry
 
 end OMA.S_mo_58408
