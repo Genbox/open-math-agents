@@ -8,8 +8,7 @@ to its closure, including the boundary, with constant one and independently
 of the domain. This establishes the pointwise ingredient for the trace
 inequality; the existence of a continuous representative for a Sobolev
 class is not asserted here. -/
-theorem main (α : Type) [TopologicalSpace α] (s : Set α) (f : α → ℝ)
-    (hf : Continuous f) (M : ℝ) (hM : ∀ x ∈ s, |f x| ≤ M) :
+theorem main : ∀ (α : Type) [TopologicalSpace α] (s : Set α) (f : α → ℝ) (hf : Continuous f) (M : ℝ) (hM : ∀ x ∈ s, |f x| ≤ M),
     ∀ x ∈ closure s, |f x| ≤ M := by
   sorry
 
