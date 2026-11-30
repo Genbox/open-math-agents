@@ -44,7 +44,7 @@ def extend {n : ℕ} (M : Rule n) : Rule (n+1) :=
       (color,right,s.map Fin.castSucc)
     else (b,true,none)
 
-theorem main (n : ℕ) (M : Rule n) (c : Configuration n) (t : ℕ) :
+theorem main : ∀ (n : ℕ) (M : Rule n) (c : Configuration n) (t : ℕ),
     run (extend M) (lift c) t = lift (run M c t) ∧
     ((run (extend M) (lift c) t).state = none ↔ (run M c t).state = none) := by
   sorry
