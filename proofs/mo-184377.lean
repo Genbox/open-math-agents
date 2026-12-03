@@ -1,0 +1,9 @@
+import OMAStatements.S_mo_184377
+
+theorem OMA.solution : type_of% @OMA.S_mo_184377.main := by
+  intro n A Z H P h0 hs k
+  induction k with
+  | zero => exact h0
+  | succ k ih =>
+    rw [hs k, ih]
+    simp
