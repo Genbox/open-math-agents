@@ -2,18 +2,14 @@ import OMAStatements.S_mo_239649
 
 theorem OMA.solution : type_of% @OMA.S_mo_239649.main := by
   intro f g z hg
-  have hsub : f / g - z = (f - z * g) / g := by
-    field_simp [hg]
-    <;> ring
-  have hgp : 0 < Complex.normSq g := Complex.normSq_pos.mpr hg
-  have hzp : 0 < 1 + Complex.normSq z := by
-    linarith [Complex.normSq_nonneg z]
-  have hfp : 0 < Complex.normSq f + Complex.normSq g := by
-    linarith [Complex.normSq_nonneg f]
-  have hdp : 0 < 1 + Complex.normSq f / Complex.normSq g := by
-    linarith [div_nonneg (Complex.normSq_nonneg f) hgp.le]
-  rw [hsub, Complex.normSq_div, Complex.normSq_div]
-  field_simp [hgp.ne', hzp.ne', hfp.ne', hdp.ne']
-  <;> ring_nf
-  <;> field_simp [hfp.ne']
+  have h : f/g-z = (f-z*g)/g := by field_simp
+  rw [h, Complex.normSq_div, Complex.normSq_div]
+  have hgpos : 0 < Complex.normSq g := Complex.normSq_pos.mpr hg
+  have hf : 0 ≤ Complex.normSq f := Complex.normSq_nonneg _
+  have hz : 0 ≤ Complex.normSq z := Complex.normSq_nonneg _
+  have h1 : Complex.normSq g ≠ 0 := ne_of_gt hgpos
+  have h2 : Complex.normSq f + Complex.normSq g ≠ 0 := by positivity
+  have h3 : 1 + Complex.normSq z ≠ 0 := by positivity
+  have h4 : 1 + Complex.normSq f / Complex.normSq g ≠ 0 := by positivity
+  field_simp
   <;> ring
